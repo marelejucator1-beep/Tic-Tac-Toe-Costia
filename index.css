@@ -1,0 +1,191 @@
+:root {
+  --bg: #0a0f1f;
+  --panel: rgba(255,255,255,0.06);
+  --accent-x: #ff4d6d;
+  --accent-o: #00e6ff;
+  --win-glow: 0 0 40px rgba(255,255,255,0.2);
+  --text: #e9f1ff;
+  --shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at 30% 50%, #111a30, #070b15);
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.game {
+  position: relative;
+  display: flex;
+  gap: 2rem;
+  padding: 2rem;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(20px);
+  box-shadow: var(--shadow);
+  margin-top: 2rem;
+}
+
+.confetti-canvas {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.game-board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.status {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+  text-shadow: 0 0 12px rgba(255,255,255,0.25);
+  animation: fadeIn 0.8s ease;
+}
+
+.neon {
+  color: #fff;
+  background: linear-gradient(90deg, var(--accent-x), var(--accent-o));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  gap: 10px;
+  perspective: 1000px;
+}
+
+.square {
+  width: 100px;
+  height: 100px;
+  background: var(--panel);
+  border: none;
+  border-radius: 16px;
+  box-shadow: inset 0 0 8px rgba(255,255,255,0.05), 0 8px 20px rgba(0,0,0,0.4);
+  cursor: pointer;
+  position: relative;
+  transition: all 0.25s ease;
+  transform-style: preserve-3d;
+}
+
+.square:hover {
+  transform: translateY(-6px) rotateX(10deg);
+  box-shadow: 0 20px 30px rgba(0,0,0,0.6), var(--win-glow);
+}
+
+.mark {
+  font-size: 2.5rem;
+  font-weight: 700;
+  transition: transform 0.4s cubic-bezier(.2,.9,.2,1);
+}
+
+.mark--x {
+  color: var(--accent-x);
+  text-shadow: 0 0 16px rgba(255,77,109,0.6);
+  animation: popX 0.5s ease;
+}
+
+.mark--o {
+  color: var(--accent-o);
+  text-shadow: 0 0 16px rgba(0,230,255,0.6);
+  animation: popO 0.5s ease;
+}
+
+@keyframes popX {
+  0% { transform: scale(0.2) rotate(-180deg); opacity: 0; }
+  60% { transform: scale(1.2) rotate(10deg); opacity: 1; }
+  100% { transform: scale(1)  rotate(0deg); }
+}
+
+@keyframes popO {
+  0% { transform: scale(0.2) rotate(180deg); opacity: 0; }
+  60% { transform: scale(1.2) rotate(-8deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.square--winner {
+  box-shadow: 0 0 30px rgba(255,255,255,0.3), inset 0 0 12px rgba(255,255,255,0.3);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.restart-btn {
+  margin-top: 1rem;
+  padding: 0.6rem 1.2rem;
+  font-weight: 600;
+  font-size: 1rem;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #ff4d6d, #00e6ff);
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 0 16px rgba(0,230,255,0.3);
+}
+
+.restart-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 25px rgba(0,230,255,0.6);
+}
+
+.game-info {
+  display: flex;
+  flex-direction: column;
+  background: rgba(255,255,255,0.05);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: inset 0 0 12px rgba(255,255,255,0.05);
+  width: 180px;
+  height: fit-content;
+}
+
+.game-info h3 {
+  margin-top: 0;
+  text-align: center;
+  color: #c0c8ff;
+}
+
+.move-btn {
+  width: 100%;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.08);
+  color: #9bb4ff;
+  border-radius: 8px;
+  padding: 0.4rem 0.6rem;
+  margin-bottom: 0.4rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.move-btn:hover {
+  transform: translateX(6px);
+  background: rgba(255,255,255,0.08);
+  color: white;
+}
+
+.move-btn--active {
+  border: 1px solid #00e6ff;
+  background: rgba(0,230,255,0.1);
+  color: #fff;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
